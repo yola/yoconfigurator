@@ -88,6 +88,6 @@ def smush_config(sources, initial=None):
         with open(fn) as f:
             m = imp.load_module(mod_name, f, fn, description)
             config = m.update(config)
-        log.debug('Current config:\n%s', json.dumps(config, indent=4,
+    log.debug('Current config:\n%s', json.dumps(config, indent=4,
                                                     cls=LenientJSONEncoder))
     return config
