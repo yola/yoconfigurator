@@ -1,6 +1,12 @@
 Change Log
 ==========
 
+0.4.4
+-----
+
+* Switch from DotDict to BetterDict. We were having an issue with DotDict
+  being deepcopied and BetterDict behaves more like a dict
+
 0.4.3
 -----
 
