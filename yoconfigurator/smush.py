@@ -4,7 +4,8 @@ import logging
 import os
 import sys
 
-from .dicts import DotDict, MissingValue
+from .dicts import MissingValue
+from querylist import BetterDict
 
 
 log = logging.getLogger(__name__)
@@ -75,7 +76,7 @@ def available_sources(sources):
 
 def smush_config(sources, initial=None):
     '''Merge the configuration files specified, and return the resulting
-    DotDict
+    BetterDict
     '''
 
     # Create a fake module that we can import the configuration-generating
@@ -86,7 +87,7 @@ def smush_config(sources, initial=None):
 
     if initial is None:
         initial = {}
-    config = DotDict(initial)
+    config = BetterDict(initial)
 
     for fn in sources:
         log.debug('Merging %s', fn)

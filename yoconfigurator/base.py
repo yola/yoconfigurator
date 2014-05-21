@@ -1,7 +1,8 @@
 import json
 import os
 
-from .dicts import DotDict, MissingValue
+from .dicts import MissingValue
+from querylist import BetterDict
 
 
 class DetectMissingEncoder(json.JSONEncoder):
@@ -20,4 +21,4 @@ def write_config(config, app_dir):
 def read_config(app_dir):
     path = os.path.join(app_dir, 'configuration.json')
     with open(path, 'r') as f:
-        return DotDict(json.load(f))
+        return BetterDict(json.load(f))
