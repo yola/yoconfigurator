@@ -1,6 +1,11 @@
 Change Log
 ==========
 
+0.4.7
+-----
+
+* Parameterize the config file name in read_config
+
 0.4.6
 -----
 

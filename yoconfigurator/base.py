@@ -22,8 +22,8 @@ def write_config(config, app_dir, filename='configuration.json'):
             separators=(',', ': '))
 
 
-def read_config(app_dir):
-    path = os.path.join(app_dir, 'configuration.json')
+def read_config(app_dir, filename='configuration.json'):
+    path = os.path.join(app_dir, filename)
     with open(path, 'r') as f:
         return DotDict(json.load(f))
 
