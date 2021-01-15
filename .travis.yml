@@ -11,6 +11,6 @@ jobs:
       python: "3.6"
       dist: "bionic"
     - name: "Python 3.8 on Focal"
-        python: "3.8"
-        dist: "focal"
+      python: "3.8"
+      dist: "focal"
 script: python setup.py test
