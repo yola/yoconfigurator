@@ -1,16 +1,8 @@
 language: python
-jobs:
-  include:
-    - name: "Python 2.7 on Xenial"
-      python: "2.7"
-      dist: "xenial"
-    - name: "Python 3.5 on Xenial"
-      python: "3.5"
-      dist: "xenial"
-    - name: "Python 3.6 on Bionic"
-      python: "3.6"
-      dist: "bionic"
-    - name: "Python 3.8 on Focal"
-      python: "3.8"
-      dist: "focal"
+python:
+    - "2.7"
+    - "3.5"
+    - "3.6"
+    - "3.7"
+    - "3.8"
 script: python setup.py test
