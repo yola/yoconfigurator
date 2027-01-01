@@ -1,9 +1,8 @@
 import hashlib
+import hmac
 
 
 def seeded_auth_token(client, service, seed):
-    """Return an auth token based on the client+service+seed tuple."""
-    hash_func = hashlib.md5()
-    token = ','.join((client, service, seed)).encode('utf-8')
-    hash_func.update(token)
-    return hash_func.hexdigest()
+    """Return an HMAC-SHA256 auth token for the client+service pair, keyed by seed."""
+    message = f'{client}\x00{service}'.encode()
+    return hmac.new(seed.encode(), message, hashlib.sha256).hexdigest()
