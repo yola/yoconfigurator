@@ -1,6 +1,10 @@
 Change Log
 ==========
 
+1.0.0
+-----
+* Change algorithm of `seeded_auth_token`.
+
 0.5.2
 -----
 
